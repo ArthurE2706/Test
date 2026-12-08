@@ -153,7 +153,7 @@ var quotes=['Je hoeft niet perfect te zijn. Je moet gewoon opdagen en je best do
 var labels=['Samenvatting van hoofdstuk 1 doorlezen','Oefenvragen maken','Moeilijke stukken nog eens uitleggen (aan mij mag ook)','Een uur wandelen of bewegen','Genoeg water drinken en iets lekkers eten','Op tijd naar bed'];
 var photos=[];for(var i=1;i<=11;i++)photos.push('fotos/foto'+i+'.jpg');
 var $=function(id){return document.getElementById(id)};
-var COST=2,GOAL=8,total=0;
+var COST=4,GOAL=8,total=0;
 var qi=0,done={},running=false,secs=3600;
 var bank=0,unlocked=0,shown=-1;
 try{total=+localStorage.getItem('louise_total')||0;bank=+localStorage.getItem('louise_bank')||0;unlocked=+localStorage.getItem('louise_unlocked')||0}catch(e){}
