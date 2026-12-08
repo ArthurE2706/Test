@@ -26,7 +26,7 @@ html{scroll-behavior:smooth}
 <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 96px; line-height: 1.0; letter-spacing: -0.02em">Louise,<br>jij kan dit.</h1>
 <p style="margin: 0; max-width: 620px; font-size: 21px; line-height: 1.55; color: #E9DDF2">Je hebt het hele jaar gewerkt. Nu hoef je alleen nog stap voor stap door te gaan. En ik sta de hele tijd achter je.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
-<a href="#plan" style="background: #F6C9A8; color: #3E2459; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px; font-size: 16px">Maak je planning</a>
+<a href="#planner" style="background: #F6C9A8; color: #3E2459; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px; font-size: 16px">Maak je planning</a>
 <a href="#brief" style="border: 2px solid #F6C9A8; color: #F6C9A8; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 999px; font-size: 16px">Een berichtje van mij</a>
 </div>
 </div>
@@ -37,7 +37,7 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 32px; box-shadow: 0 10px 30px rgba(62,36,89,0.12); display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6A5A78">Nog te gaan</div>
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 96px; line-height: 1; color: #3E2459"><span id="days"></span></div>
-<div style="font-size: 18px; color: #2B2233">dagen tot je eerste examen (<span id="exlabel"></span>)</div>
+<div style="font-size: 18px; color: #2B2233">dagen tot <span id="exname">je eerste examen</span> (<span id="exlabel"></span>)</div>
 <div style="font-size: 14px; color: #6A5A78; margin-top: 8px">Elke dag een klein beetje is meer dan één dag heel veel.</div>
 </div>
 <div style="flex: 2 1 420px; min-width: 0; background: #F6C9A8; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; justify-content: space-between">
@@ -72,11 +72,54 @@ html{scroll-behavior:smooth}
 </div>
 
 <!-- PLAN + TIMER -->
+<!-- PLANNER -->
+<div id="planner" style="max-width: 1040px; margin: 96px auto 0; padding: 0 24px">
+<div style="background:#FFFFFF;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:32px;box-shadow:0 10px 30px rgba(62,36,89,0.12)">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:44px;line-height:1.1;color:#3E2459">Maak je eigen planning</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4B3F57">Zet je examens erin, laat de pagina je studietijd verdelen en pas daarna alles aan zoals jij wil.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<h3 style="margin:0;font-size:22px;color:#2B2233">1. Je examens</h3>
+<form id="exform" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<div style="flex:2 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="exvak" style="font-size:13px;font-weight:600;color:#4B3F57">Vak</label><input id="exvak" type="text" required maxlength="40" placeholder="bv. Anatomie" style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #E4D8EC;border-radius:12px;font-family:inherit;font-size:16px;color:#2B2233;background:#fff"></div>
+<div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="exdate" style="font-size:13px;font-weight:600;color:#4B3F57">Datum van het examen</label><input id="exdate" type="date" required style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #E4D8EC;border-radius:12px;font-family:inherit;font-size:16px;color:#2B2233;background:#fff"></div>
+<div style="flex:0 1 130px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="exuren" style="font-size:13px;font-weight:600;color:#4B3F57">Uren studeren</label><input id="exuren" type="number" min="1" max="80" value="8" required style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #E4D8EC;border-radius:12px;font-family:inherit;font-size:16px;color:#2B2233;background:#fff"></div>
+<button type="submit" style="background:#3E2459;color:#FBF4EC;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:600;min-height:44px">Examen toevoegen</button>
+</form>
+<div id="exlist" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:22px;color:#2B2233">2. Laat je studietijd verdelen</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#4B3F57">De uren per vak worden gelijk gespreid tussen vandaag en de dag voor elk examen. De examendag zelf blijft vrij. Wat je al afvinkte, blijft staan.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button id="auto" style="background:#3E2459;color:#FBF4EC;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:600;min-height:44px">Verdeel mijn studietijd</button><button id="clearauto" style="background:transparent;color:#3E2459;border:2px solid #3E2459;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:600;min-height:44px">Wis automatische blokken</button></div>
+<div id="automsg" style="font-size:15px;color:#6A5A78" role="status"></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<h3 style="margin:0;font-size:22px;color:#2B2233">3. Zelf iets inplannen</h3>
+<form id="taskform" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<div style="flex:3 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="tlabel" style="font-size:13px;font-weight:600;color:#4B3F57">Wat ga je doen?</label><input id="tlabel" type="text" required maxlength="80" placeholder="bv. Hoofdstuk 3 samenvatten" style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #E4D8EC;border-radius:12px;font-family:inherit;font-size:16px;color:#2B2233;background:#fff"></div>
+<div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="tdate" style="font-size:13px;font-weight:600;color:#4B3F57">Dag</label><input id="tdate" type="date" required style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #E4D8EC;border-radius:12px;font-family:inherit;font-size:16px;color:#2B2233;background:#fff"></div>
+<div style="flex:0 1 110px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="thours" style="font-size:13px;font-weight:600;color:#4B3F57">Uren</label><input id="thours" type="number" min="0.5" max="12" step="0.5" value="1" required style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #E4D8EC;border-radius:12px;font-family:inherit;font-size:16px;color:#2B2233;background:#fff"></div>
+<button type="submit" style="background:#3E2459;color:#FBF4EC;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:600;min-height:44px">Inplannen</button>
+</form>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<h3 style="margin:0;font-size:22px;color:#2B2233">4. Je planning per dag</h3>
+<div id="days" style="display:flex;flex-direction:column;gap:14px"></div>
+</div>
+</div>
+</div>
+
 <div id="plan" style="max-width: 1040px; margin: 96px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 3 1 440px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px; color: #3E2459">Je dagplan</h2>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px; color: #3E2459">Vandaag</h2>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; font-size: 15px; color: #4B3F57"><span><span id="donecount"></span> van 6 gedaan</span><span><span id="pct"></span>%</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; color: #4B3F57"><span><span id="donecount"></span> van <span id="totalcount"></span> gedaan</span><span><span id="pct"></span>%</span></div>
 <div style="height: 12px; background: #EFE3F5; border-radius: 999px; overflow: hidden"><div style="height: 12px; background: #3E2459; border-radius: 999px; width: 0%" id="bar"></div></div>
 </div>
 <div id="tasks" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -150,42 +193,154 @@ html{scroll-behavior:smooth}
 (function(){
 var EXAM='2027-01-09';
 var quotes=['Je hoeft niet perfect te zijn. Je moet gewoon opdagen en je best doen.','Moeilijk betekent niet onmogelijk. Het betekent dat je aan het groeien bent.','Eén hoofdstuk per keer. Dat is alles wat vandaag van je gevraagd wordt.','Rust is ook studeren. Je hersenen verwerken wat je geleerd hebt.','Over een paar weken kijk je hier met een glimlach op terug.','Jij hebt dit verdiend. Ga het gewoon halen.'];
-var labels=['Samenvatting van hoofdstuk 1 doorlezen','Oefenvragen maken','Moeilijke stukken nog eens uitleggen (aan mij mag ook)','Een uur wandelen of bewegen','Genoeg water drinken en iets lekkers eten','Op tijd naar bed'];
 var photos=[];for(var i=1;i<=11;i++)photos.push('fotos/foto'+i+'.jpg');
 var $=function(id){return document.getElementById(id)};
 var COST=4,GOAL=8,total=0;
-var qi=0,done={},running=false,secs=3600;
+var qi=0,running=false,secs=3600;
 var bank=0,unlocked=0,shown=-1;
 try{total=+localStorage.getItem('louise_total')||0;bank=+localStorage.getItem('louise_bank')||0;unlocked=+localStorage.getItem('louise_unlocked')||0}catch(e){}
 function save(){try{localStorage.setItem('louise_bank',bank);localStorage.setItem('louise_total',total);localStorage.setItem('louise_unlocked',unlocked)}catch(e){}}
-var t=new Date(EXAM+'T00:00:00');
-$('days').textContent=Math.max(0,Math.ceil((t-new Date())/86400000));
-$('exlabel').textContent=t.toLocaleDateString('nl-BE',{day:'numeric',month:'long'});
 function showQuote(){$('quote').textContent=quotes[qi%quotes.length]}
 $('nextq').onclick=function(){qi=(qi+1)%quotes.length;showQuote()};
 showQuote();
-function renderTasks(){
- var box=$('tasks');box.innerHTML='';var n=0;
- labels.forEach(function(l,i){
-  var on=!!done[i];if(on)n++;
-  var b=document.createElement('button');
-  b.setAttribute('aria-pressed',on);
-  b.style.cssText='display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid '+(on?'#3E2459':'#E4D8EC')+';background:'+(on?'#EFE3F5':'#FFFFFF')+';font-size:16px';
-  var m=document.createElement('span');
-  m.style.cssText='flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border:2px solid #3E2459;background:'+(on?'#3E2459':'#FFFFFF')+';color:#FBF4EC';
-  m.textContent=on?'\u2713':'';
-  var x=document.createElement('span');
-  x.style.cssText='color:#2B2233;text-decoration:'+(on?'line-through':'none')+';opacity:'+(on?'0.7':'1');
-  x.textContent=l;
-  b.appendChild(m);b.appendChild(x);
-  b.onclick=function(){done[i]=!done[i];renderTasks()};
-  box.appendChild(b);
- });
- var p=Math.round(n/labels.length*100);
- $('donecount').textContent=n;$('pct').textContent=p;$('bar').style.width=p+'%';
- $('enc').textContent=p===100?'Alles af voor vandaag. Trots op je!':(p>=50?'Meer dan de helft. Je bent goed bezig!':'Begin gewoon met het eerste vinkje.');
+var KEY='louise_plan';
+var plan={exams:[],tasks:[]};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.exams&&o.tasks)plan=o}}catch(e){}
+function savePlan(){try{localStorage.setItem(KEY,JSON.stringify(plan))}catch(e){}}
+function pad(n){return String(n).padStart(2,'0')}
+function ds(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fromStr(x){return new Date(x+'T00:00:00')}
+function today(){return ds(new Date())}
+function fmt(x,long){return fromStr(x).toLocaleDateString('nl-BE',long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function hrs(n){return (Math.round(n*10)/10).toString().replace('.',',')+' u'}
+function mk(tag,css,txt){var e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
+function iconBtn(label,txt,fn,css){var b=mk('button',css||'background:none;border:0;color:#6A5A78;font-size:14px;text-decoration:underline;padding:8px 6px;min-height:44px',txt);b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function renderCountdown(){
+ var t0=today();
+ var up=plan.exams.filter(function(e){return e.date>=t0}).sort(function(a,b){return a.date<b.date?-1:1});
+ var x=up[0];
+ var d=x?fromStr(x.date):fromStr(EXAM);
+ $('days').textContent=Math.max(0,Math.ceil((d-fromStr(t0))/86400000));
+ $('exlabel').textContent=fmt(x?x.date:EXAM);
+ $('exname').textContent=x?('je examen '+x.vak):'je eerste examen';
 }
-renderTasks();
+function renderExams(){
+ var box=$('exlist');box.innerHTML='';
+ var list=plan.exams.slice().sort(function(a,b){return a.date<b.date?-1:1});
+ if(!list.length){box.appendChild(mk('div','font-size:15px;color:#6A5A78','Nog geen examens toegevoegd.'));return}
+ list.forEach(function(e){
+  var r=mk('div','display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#F7F0FB;border-radius:14px;padding:6px 8px 6px 16px');
+  var left=mk('div','flex:1 1 200px;min-width:0');
+  left.appendChild(mk('div','font-weight:600;color:#2B2233',e.vak));
+  left.appendChild(mk('div','font-size:14px;color:#4B3F57',fmt(e.date,true)+' · '+e.uren+' uur te studeren'));
+  r.appendChild(left);
+  r.appendChild(iconBtn('Examen '+e.vak+' verwijderen','Verwijder',function(){
+   plan.exams=plan.exams.filter(function(z){return z.id!==e.id});
+   plan.tasks=plan.tasks.filter(function(z){return z.examId!==e.id||z.done});
+   savePlan();renderAll()}));
+  box.appendChild(r);
+ });
+}
+function taskRow(t){
+ var r=mk('div','display:flex;align-items:center;gap:6px;flex-wrap:wrap');
+ var b=mk('button','display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:0;text-align:left;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid '+(t.done?'#3E2459':'#E4D8EC')+';background:'+(t.done?'#EFE3F5':'#FFFFFF')+';font-size:16px');
+ b.type='button';b.setAttribute('aria-pressed',t.done?'true':'false');
+ var m=mk('span','flex:none;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid #3E2459;background:'+(t.done?'#3E2459':'#FFFFFF')+';color:#FBF4EC',t.done?'✓':'');
+ var x=mk('span','color:#2B2233;text-decoration:'+(t.done?'line-through':'none')+';opacity:'+(t.done?'0.7':'1'),t.label);
+ var h=mk('span','margin-left:auto;font-size:14px;color:#4B3F57;white-space:nowrap',hrs(t.hours));
+ b.appendChild(m);b.appendChild(x);b.appendChild(h);
+ b.onclick=function(){t.done=!t.done;savePlan();renderAll()};
+ r.appendChild(b);
+ r.appendChild(iconBtn('Taak '+t.label+' verwijderen','Verwijder',function(){plan.tasks=plan.tasks.filter(function(z){return z.id!==t.id});savePlan();renderAll()}));
+ return r;
+}
+function renderDays(){
+ var box=$('days');box.innerHTML='';
+ var byDay={};
+ plan.tasks.forEach(function(t){(byDay[t.date]=byDay[t.date]||[]).push(t)});
+ plan.exams.forEach(function(e){byDay[e.date]=byDay[e.date]||[]});
+ var t0=today();
+ var keys=Object.keys(byDay).filter(function(k){return k>=t0||byDay[k].some(function(t){return !t.done})}).sort();
+ if(!keys.length){box.appendChild(mk('div','font-size:15px;color:#6A5A78','Nog niets gepland. Voeg een examen toe en klik op "Verdeel mijn studietijd", of plan zelf iets in.'));return}
+ keys.forEach(function(k){
+  var tasks=byDay[k];
+  var past=k<t0;
+  var card=mk('div','border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:'+(k===t0?'#FCEBDD':'#FBF6FD')+';opacity:'+(past?'0.75':'1'));
+  var total=tasks.reduce(function(a,t){return a+t.hours},0);
+  var head=mk('div','display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline');
+  head.appendChild(mk('div','font-weight:600;color:#3E2459;font-size:17px;text-transform:capitalize',(k===t0?'Vandaag · ':'')+fmt(k,true)+(past?' (gemist)':'')));
+  head.appendChild(mk('div','font-size:14px;color:#4B3F57',total?hrs(total):''));
+  card.appendChild(head);
+  plan.exams.filter(function(e){return e.date===k}).forEach(function(e){
+   card.appendChild(mk('div','background:#3E2459;color:#FBF4EC;border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px','Examen: '+e.vak));
+  });
+  tasks.forEach(function(t){card.appendChild(taskRow(t))});
+  box.appendChild(card);
+ });
+}
+function renderToday(){
+ var box=$('tasks');box.innerHTML='';
+ var ts=plan.tasks.filter(function(t){return t.date===today()});
+ var n=ts.filter(function(t){return t.done}).length;
+ if(!ts.length)box.appendChild(mk('div','font-size:15px;color:#6A5A78','Niets gepland voor vandaag. Voeg iets toe in je planning hierboven.'));
+ ts.forEach(function(t){box.appendChild(taskRow(t))});
+ var p=ts.length?Math.round(n/ts.length*100):0;
+ $('donecount').textContent=n;$('totalcount').textContent=ts.length;$('pct').textContent=p;$('bar').style.width=p+'%';
+ $('enc').textContent=!ts.length?'':(p===100?'Alles af voor vandaag. Trots op je!':(p>=50?'Meer dan de helft. Je bent goed bezig!':'Begin gewoon met het eerste vinkje.'));
+}
+function renderAll(){renderCountdown();renderExams();renderDays();renderToday()}
+$('exform').onsubmit=function(ev){
+ ev.preventDefault();
+ var vak=$('exvak').value.trim(),d=$('exdate').value,u=parseFloat($('exuren').value)||8;
+ if(!vak||!d)return;
+ plan.exams.push({id:uid(),vak:vak,date:d,uren:u});
+ savePlan();$('exvak').value='';$('exdate').value='';$('exuren').value=8;renderAll();
+};
+$('tdate').value=today();
+$('taskform').onsubmit=function(ev){
+ ev.preventDefault();
+ var l=$('tlabel').value.trim(),d=$('tdate').value,h=parseFloat($('thours').value)||1;
+ if(!l||!d)return;
+ plan.tasks.push({id:uid(),label:l,date:d,hours:h,done:false});
+ savePlan();$('tlabel').value='';renderAll();
+};
+$('clearauto').onclick=function(){
+ plan.tasks=plan.tasks.filter(function(t){return !t.auto||t.done});
+ savePlan();$('automsg').textContent='Automatische blokken gewist. Wat je afvinkte of zelf toevoegde blijft staan.';renderAll();
+};
+$('auto').onclick=function(){
+ var t0=today();
+ plan.tasks=plan.tasks.filter(function(t){return !t.auto||t.done});
+ var load={};
+ plan.tasks.forEach(function(t){load[t.date]=(load[t.date]||0)+t.hours});
+ var exams=plan.exams.filter(function(e){return e.date>t0}).sort(function(a,b){return a.date<b.date?-1:1});
+ if(!exams.length){$('automsg').textContent='Voeg eerst een examen toe met een datum in de toekomst.';return}
+ var made=0,skipped=[];
+ exams.forEach(function(e){
+  var doneH=plan.tasks.filter(function(t){return t.examId===e.id&&t.done}).reduce(function(a,t){return a+t.hours},0);
+  var need=Math.max(0,Math.round(e.uren-doneH));
+  var days=[];var d=fromStr(t0);var end=fromStr(e.date);
+  while(d<end){days.push(ds(d));d.setDate(d.getDate()+1)}
+  if(!days.length||!need){return}
+  var alloc={};
+  for(var i=0;i<need;i++){
+   var idx=Math.min(days.length-1,Math.floor((i+1)*days.length/need)-1);
+   if(idx<0)idx=0;
+   var best=days[idx];
+   load[best]=(load[best]||0)+1;alloc[best]=(alloc[best]||0)+1;
+  }
+  var last=days[days.length-1];
+  Object.keys(alloc).sort().forEach(function(x){
+   plan.tasks.push({id:uid(),label:(x===last?'Herhalen: ':'Studeren: ')+e.vak,date:x,hours:alloc[x],done:false,auto:true,examId:e.id});made++;
+  });
+  if(days.length*4<need)skipped.push(e.vak);
+ });
+ savePlan();
+ $('automsg').textContent=made?('Klaar: '+made+' studieblokken ingepland.'+(skipped.length?' Let op: voor '+skipped.join(', ')+' is dat meer dan 4 uur per dag. Verhoog de tijd of verlaag de uren.':'')):'Niets te verdelen: alle uren zijn al gedaan of het examen is te dichtbij.';
+ renderAll();
+};
+renderAll();
 function renderClock(){
  var mm=String(Math.floor(secs/60)).padStart(2,'0'),ss=String(secs%60).padStart(2,'0');
  $('clock').textContent=mm+':'+ss;
