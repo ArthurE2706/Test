@@ -86,30 +86,45 @@ html{scroll-behavior:smooth}
 
 <div style="flex: 2 1 320px; min-width: 0; background: #3E2459; color: #FBF4EC; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
 <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px">Focus-timer</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E9DDF2">Één uur volle focus. Telefoon weg, en ga. Als het uur om is, wacht er iets leuks op je.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E9DDF2">Één uur volle focus. Telefoon weg, en ga. Elk voltooid uur gaat in je spaarpot.</p>
 <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 88px; line-height: 1; color: #F6C9A8"><span id="clock"></span></div>
 <div style="font-size: 15px; color: #E9DDF2"><span id="phase"></span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <button id="tt" style="background: #F6C9A8; color: #3E2459; border: 0; border-radius: 999px; padding: 14px 28px; font-size: 16px; font-weight: 600; min-height: 48px"><span id="tbl">Start</span></button>
 <button id="rt" style="background: transparent; color: #F6C9A8; border: 2px solid #F6C9A8; border-radius: 999px; padding: 12px 24px; font-size: 16px; font-weight: 600; min-height: 48px">Opnieuw</button>
 </div>
-<div style="font-size: 14px; color: #E9DDF2">Uren gefocust vandaag: <span id="rounds">0</span></div>
+<div style="font-size: 14px; color: #E9DDF2">Uren gespaard: <span id="rounds">0</span></div>
 </div>
 </div>
 
-<!-- FOTO -->
-<div id="reveal" hidden>
-<div id="foto" style="max-width: 1040px; margin: 48px auto 0; padding: 0 24px">
-<div style="background: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; box-shadow: 0 10px 30px rgba(62,36,89,0.12)">
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4541E">Uur voltooid</div>
-<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 44px; line-height: 1.1; color: #3E2459">Dat heb je goed gedaan, Louise.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4B3F57">Neem een slok water, rek je even uit en kijk eens naar ons.</p>
+<!-- SPAARPOT -->
+<div id="spaarpot" style="max-width: 1040px; margin: 48px auto 0; padding: 0 24px">
+<div style="background: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; box-shadow: 0 10px 30px rgba(62,36,89,0.12)">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4541E">Spaarpot</div>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.1; color: #3E2459">Spaar je studeeruren</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B3F57">Elk voltooid focus-uur gaat in je spaarpot. Heb je <span id="cost"></span> uur gespaard? Dan mag je een foto van ons ontgrendelen.</p>
+<div style="display: flex; align-items: baseline; gap: 10px"><span id="bank" style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 72px; line-height: 1; color: #3E2459">0</span><span style="font-size: 18px; color: #4B3F57">uur gespaard</span></div>
+<div style="height: 12px; background: #EFE3F5; border-radius: 999px; overflow: hidden"><div id="bankbar" style="height: 12px; background: #B4541E; border-radius: 999px; width: 0%"></div></div>
+<div id="bankmsg" style="font-size: 15px; color: #6A5A78"></div>
+<div><button id="unlock" style="background: #3E2459; color: #FBF4EC; border: 0; border-radius: 999px; padding: 14px 28px; font-size: 16px; font-weight: 600; min-height: 48px">Ontgrendel een foto</button></div>
 </div>
-<div style="flex: 1 1 340px; min-width: 0">
-<img id="photo" alt="Een foto van ons" style="width: 100%; max-width: 400px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; display: block; margin: 0 auto">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div id="empty" style="width: 100%; max-width: 400px; aspect-ratio: 3 / 4; border-radius: 20px; background: #EFE3F5; color: #3E2459; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; font-weight: 600; margin: 0 auto">Spaar uren om je eerste foto te ontgrendelen</div>
+<img id="photo" hidden alt="Een foto van ons" style="width: 100%; max-width: 400px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; display: block; margin: 0 auto">
+<div id="gallery" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"></div>
 </div>
 </div>
+</div>
+
+<!-- VERRASSING -->
+<div id="verrassing" style="max-width: 1040px; margin: 24px auto 0; padding: 0 24px">
+<div id="surbox" style="border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 14px; background: #3E2459; color: #FBF4EC">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F6C9A8">Verrassing</div>
+<h2 id="surtitle" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px; line-height: 1.15"></h2>
+<p id="surtext" style="margin: 0; font-size: 18px; line-height: 1.6; color: #E9DDF2"></p>
+<div style="height: 12px; background: #5A3D78; border-radius: 999px; overflow: hidden"><div id="surbar" style="height: 12px; background: #F6C9A8; border-radius: 999px; width: 0%"></div></div>
+<div id="surcount" style="font-size: 14px; color: #E9DDF2"></div>
 </div>
 </div>
 
@@ -138,7 +153,11 @@ var quotes=['Je hoeft niet perfect te zijn. Je moet gewoon opdagen en je best do
 var labels=['Samenvatting van hoofdstuk 1 doorlezen','Oefenvragen maken','Moeilijke stukken nog eens uitleggen (aan mij mag ook)','Een uur wandelen of bewegen','Genoeg water drinken en iets lekkers eten','Op tijd naar bed'];
 var photos=[];for(var i=1;i<=11;i++)photos.push('fotos/foto'+i+'.jpg');
 var $=function(id){return document.getElementById(id)};
-var qi=0,done={},running=false,secs=3600,rounds=0;
+var COST=2,GOAL=8,total=0;
+var qi=0,done={},running=false,secs=3600;
+var bank=0,unlocked=0,shown=-1;
+try{total=+localStorage.getItem('louise_total')||0;bank=+localStorage.getItem('louise_bank')||0;unlocked=+localStorage.getItem('louise_unlocked')||0}catch(e){}
+function save(){try{localStorage.setItem('louise_bank',bank);localStorage.setItem('louise_total',total);localStorage.setItem('louise_unlocked',unlocked)}catch(e){}}
 var t=new Date(EXAM+'T00:00:00');
 $('days').textContent=Math.max(0,Math.ceil((t-new Date())/86400000));
 $('exlabel').textContent=t.toLocaleDateString('nl-BE',{day:'numeric',month:'long'});
@@ -176,15 +195,49 @@ function renderClock(){
 renderClock();
 $('tt').onclick=function(){running=!running;renderClock()};
 $('rt').onclick=function(){running=false;secs=3600;renderClock()};
+$('cost').textContent=COST;
+function renderSur(){
+ var ok=total>=GOAL;
+ $('surbox').style.background=ok?'#F6C9A8':'#3E2459';
+ $('surbox').style.color=ok?'#2B2233':'#FBF4EC';
+ $('surtitle').textContent=ok?'Je hebt het verdiend, Louise!':'Een verrassing wacht op je';
+ $('surtext').style.color=ok?'#2B2233':'#E9DDF2';
+ $('surtext').textContent=ok?'8 uur gestudeerd. Laat het Arthur weten, dan krijg je je verrassing.':'Studeer in totaal '+GOAL+' uur en je ontgrendelt een verrassing. Wat het is? Dat blijft geheim.';
+ $('surbar').style.width=Math.min(100,total/GOAL*100)+'%';
+ $('surcount').textContent=Math.min(total,GOAL)+' van '+GOAL+' uur gestudeerd';
+ $('surcount').style.color=ok?'#2B2233':'#E9DDF2';
+}
+function renderBank(msg){
+ renderSur();
+ $('bank').textContent=bank;$('rounds').textContent=bank;
+ $('bankbar').style.width=Math.min(100,bank/COST*100)+'%';
+ var can=bank>=COST&&unlocked<photos.length;
+ $('unlock').disabled=!can;
+ $('unlock').style.opacity=can?'1':'0.45';
+ $('unlock').style.cursor=can?'pointer':'not-allowed';
+ $('bankmsg').textContent=msg||(unlocked>=photos.length?'Alle foto\u2019s ontgrendeld. Wat een doorzetter!':(can?'Je kan een foto ontgrendelen!':'Nog '+(COST-bank)+' uur te gaan voor de volgende foto.'));
+ var g=$('gallery');g.innerHTML='';
+ for(var i=0;i<unlocked;i++){(function(i){
+  var b=document.createElement('button');b.setAttribute('aria-label','Foto '+(i+1)+' bekijken');
+  b.style.cssText='padding:0;border:2px solid '+(i===shown?'#3E2459':'transparent')+';border-radius:10px;overflow:hidden;width:56px;height:72px;background:none';
+  var im=document.createElement('img');im.src=photos[i];im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+  b.appendChild(im);b.onclick=function(){showPhoto(i)};g.appendChild(b);})(i)}
+}
+function showPhoto(i){
+ shown=i;$('photo').src=photos[i];$('photo').hidden=false;$('empty').hidden=true;renderBank();
+}
+$('unlock').onclick=function(){
+ if(bank<COST||unlocked>=photos.length)return;
+ bank-=COST;unlocked++;save();showPhoto(unlocked-1);
+};
+if(unlocked>0)showPhoto(unlocked-1);else renderBank();
 setInterval(function(){
  if(!running)return;
  if(secs>1){secs--;renderClock();return}
- running=false;secs=3600;rounds++;
- $('rounds').textContent=rounds;
- $('photo').src=photos[(rounds-1)%photos.length];
- $('reveal').hidden=false;
+ running=false;secs=3600;bank++;total++;save();
  renderClock();
- $('reveal').scrollIntoView({behavior:'smooth',block:'center'});
+ renderBank('Uur voltooid! Het zit in je spaarpot.');
+ $('spaarpot').scrollIntoView({behavior:'smooth',block:'center'});
 },1000);
 })();
 </script>
