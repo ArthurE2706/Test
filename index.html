@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louise – Jij kan dit</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#FBF4EC;font-family:'Inter',system-ui,sans-serif;color:#2B2233}
+button{font-family:inherit;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #2B2233;outline-offset:2px}
+
+html{scroll-behavior:smooth}
+#reveal[hidden]{display:none}
+</style>
+</head>
+<body>
+<div style="min-height: 2400px; box-sizing: border-box; background: #FBF4EC">
+
+<!-- HERO -->
+<div style="background: #3E2459; color: #FBF4EC; padding: 72px 24px 88px">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #F6C9A8; font-weight: 600">Examenperiode · een kleine pagina, speciaal voor jou</div>
+<h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 96px; line-height: 1.0; letter-spacing: -0.02em">Louise,<br>jij kan dit.</h1>
+<p style="margin: 0; max-width: 620px; font-size: 21px; line-height: 1.55; color: #E9DDF2">Je hebt het hele jaar gewerkt. Nu hoef je alleen nog stap voor stap door te gaan. En ik sta de hele tijd achter je.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+<a href="#plan" style="background: #F6C9A8; color: #3E2459; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px; font-size: 16px">Maak je planning</a>
+<a href="#brief" style="border: 2px solid #F6C9A8; color: #F6C9A8; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 999px; font-size: 16px">Een berichtje van mij</a>
+</div>
+</div>
+</div>
+
+<!-- COUNTDOWN + QUOTE -->
+<div style="max-width: 1040px; margin: -48px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 32px; box-shadow: 0 10px 30px rgba(62,36,89,0.12); display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6A5A78">Nog te gaan</div>
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 96px; line-height: 1; color: #3E2459"><span id="days"></span></div>
+<div style="font-size: 18px; color: #2B2233">dagen tot je eerste examen (<span id="exlabel"></span>)</div>
+<div style="font-size: 14px; color: #6A5A78; margin-top: 8px">Elke dag een klein beetje is meer dan één dag heel veel.</div>
+</div>
+<div style="flex: 2 1 420px; min-width: 0; background: #F6C9A8; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B3419">Voor vandaag</div>
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.25; color: #2B2233">&ldquo;<span id="quote"></span>&rdquo;</div>
+<div>
+<button id="nextq" style="background: #3E2459; color: #FBF4EC; border: 0; border-radius: 999px; padding: 13px 24px; font-size: 15px; font-weight: 600">Nog een boost</button>
+</div>
+</div>
+</div>
+
+<!-- WAAROM -->
+<div style="max-width: 1040px; margin: 96px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 48px; line-height: 1.1; color: #3E2459">Waarom ik zeker weet dat je het haalt</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 40px; color: #B4541E">1</div>
+<h3 style="margin: 0; font-size: 20px; color: #2B2233">Je bent veel verder dan je denkt</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4B3F57">Je weet al meer dan je op dit moment voelt. Examenstress laat alles kleiner lijken dan het is.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 40px; color: #B4541E">2</div>
+<h3 style="margin: 0; font-size: 20px; color: #2B2233">Je hebt het al eerder gedaan</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4B3F57">Je hebt eerder moeilijke periodes doorstaan. Dit is er eentje met een einddatum, en daarna is het vakantie.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 40px; color: #B4541E">3</div>
+<h3 style="margin: 0; font-size: 20px; color: #2B2233">Je staat er niet alleen voor</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4B3F57">Slecht dag? Bel me, stuur me een berichtje, of kom langs voor koffie en een knuffel.</p>
+</div>
+</div>
+</div>
+
+<!-- PLAN + TIMER -->
+<div id="plan" style="max-width: 1040px; margin: 96px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 3 1 440px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px; color: #3E2459">Je dagplan</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 15px; color: #4B3F57"><span><span id="donecount"></span> van 6 gedaan</span><span><span id="pct"></span>%</span></div>
+<div style="height: 12px; background: #EFE3F5; border-radius: 999px; overflow: hidden"><div style="height: 12px; background: #3E2459; border-radius: 999px; width: 0%" id="bar"></div></div>
+</div>
+<div id="tasks" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+<div style="font-size: 14px; color: #6A5A78"><span id="enc"></span></div>
+</div>
+
+<div style="flex: 2 1 320px; min-width: 0; background: #3E2459; color: #FBF4EC; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px">Focus-timer</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E9DDF2">Één uur volle focus. Telefoon weg, en ga. Als het uur om is, wacht er iets leuks op je.</p>
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 88px; line-height: 1; color: #F6C9A8"><span id="clock"></span></div>
+<div style="font-size: 15px; color: #E9DDF2"><span id="phase"></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button id="tt" style="background: #F6C9A8; color: #3E2459; border: 0; border-radius: 999px; padding: 14px 28px; font-size: 16px; font-weight: 600; min-height: 48px"><span id="tbl">Start</span></button>
+<button id="rt" style="background: transparent; color: #F6C9A8; border: 2px solid #F6C9A8; border-radius: 999px; padding: 12px 24px; font-size: 16px; font-weight: 600; min-height: 48px">Opnieuw</button>
+</div>
+<div style="font-size: 14px; color: #E9DDF2">Uren gefocust vandaag: <span id="rounds">0</span></div>
+</div>
+</div>
+
+<!-- FOTO -->
+<div id="reveal" hidden>
+<div id="foto" style="max-width: 1040px; margin: 48px auto 0; padding: 0 24px">
+<div style="background: #FFFFFF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; box-shadow: 0 10px 30px rgba(62,36,89,0.12)">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4541E">Uur voltooid</div>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 44px; line-height: 1.1; color: #3E2459">Dat heb je goed gedaan, Louise.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4B3F57">Neem een slok water, rek je even uit en kijk eens naar ons.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<img id="photo" alt="Een foto van ons" style="width: 100%; max-width: 400px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; display: block; margin: 0 auto">
+</div>
+</div>
+</div>
+</div>
+
+<!-- BRIEF -->
+<div id="brief" style="max-width: 1040px; margin: 96px auto 0; padding: 0 24px">
+<div style="background: #F6C9A8; border-radius: 28px; padding: 56px 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B3419">Van mij, voor jou</div>
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 48px; line-height: 1.1; color: #2B2233">Een berichtje voor tussen de boeken</h2>
+<p style="margin: 0; max-width: 680px; font-size: 22px; line-height: 1.65; color: #2B2233">Loutje, ik geloof in jou. Wat je ook denkt, of als je het niet ziet zitten: denk aan de toekomst en doe het voor later. Stel niks uit en blijf ervoor gaan.<br><br>Ik hou van jou xx</p>
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 28px; color: #3E2459">Arthur (je skippertje)</div>
+</div>
+</div>
+
+<!-- BELOFTE -->
+<div style="max-width: 1040px; margin: 72px auto 0; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 36px; color: #3E2459">Na je laatste examen</h2>
+<p style="margin: 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #4B3F57">Dan is het mijn beurt: dan gaan we er samen op uit. Waarheen? Dat blijft nog een verrassing.</p>
+</div>
+
+</div>
+
+<script>
+(function(){
+var EXAM='2027-01-09';
+var quotes=['Je hoeft niet perfect te zijn. Je moet gewoon opdagen en je best doen.','Moeilijk betekent niet onmogelijk. Het betekent dat je aan het groeien bent.','Eén hoofdstuk per keer. Dat is alles wat vandaag van je gevraagd wordt.','Rust is ook studeren. Je hersenen verwerken wat je geleerd hebt.','Over een paar weken kijk je hier met een glimlach op terug.','Jij hebt dit verdiend. Ga het gewoon halen.'];
+var labels=['Samenvatting van hoofdstuk 1 doorlezen','Oefenvragen maken','Moeilijke stukken nog eens uitleggen (aan mij mag ook)','Een uur wandelen of bewegen','Genoeg water drinken en iets lekkers eten','Op tijd naar bed'];
+var photos=[];for(var i=1;i<=11;i++)photos.push('fotos/foto'+i+'.jpg');
+var $=function(id){return document.getElementById(id)};
+var qi=0,done={},running=false,secs=3600,rounds=0;
+var t=new Date(EXAM+'T00:00:00');
+$('days').textContent=Math.max(0,Math.ceil((t-new Date())/86400000));
+$('exlabel').textContent=t.toLocaleDateString('nl-BE',{day:'numeric',month:'long'});
+function showQuote(){$('quote').textContent=quotes[qi%quotes.length]}
+$('nextq').onclick=function(){qi=(qi+1)%quotes.length;showQuote()};
+showQuote();
+function renderTasks(){
+ var box=$('tasks');box.innerHTML='';var n=0;
+ labels.forEach(function(l,i){
+  var on=!!done[i];if(on)n++;
+  var b=document.createElement('button');
+  b.setAttribute('aria-pressed',on);
+  b.style.cssText='display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid '+(on?'#3E2459':'#E4D8EC')+';background:'+(on?'#EFE3F5':'#FFFFFF')+';font-size:16px';
+  var m=document.createElement('span');
+  m.style.cssText='flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border:2px solid #3E2459;background:'+(on?'#3E2459':'#FFFFFF')+';color:#FBF4EC';
+  m.textContent=on?'\u2713':'';
+  var x=document.createElement('span');
+  x.style.cssText='color:#2B2233;text-decoration:'+(on?'line-through':'none')+';opacity:'+(on?'0.7':'1');
+  x.textContent=l;
+  b.appendChild(m);b.appendChild(x);
+  b.onclick=function(){done[i]=!done[i];renderTasks()};
+  box.appendChild(b);
+ });
+ var p=Math.round(n/labels.length*100);
+ $('donecount').textContent=n;$('pct').textContent=p;$('bar').style.width=p+'%';
+ $('enc').textContent=p===100?'Alles af voor vandaag. Trots op je!':(p>=50?'Meer dan de helft. Je bent goed bezig!':'Begin gewoon met het eerste vinkje.');
+}
+renderTasks();
+function renderClock(){
+ var mm=String(Math.floor(secs/60)).padStart(2,'0'),ss=String(secs%60).padStart(2,'0');
+ $('clock').textContent=mm+':'+ss;
+ $('phase').textContent=running?'Bezig. Je doet het super.':'Klaar om te beginnen?';
+ $('tbl').textContent=running?'Pauze':'Start';
+}
+renderClock();
+$('tt').onclick=function(){running=!running;renderClock()};
+$('rt').onclick=function(){running=false;secs=3600;renderClock()};
+setInterval(function(){
+ if(!running)return;
+ if(secs>1){secs--;renderClock();return}
+ running=false;secs=3600;rounds++;
+ $('rounds').textContent=rounds;
+ $('photo').src=photos[(rounds-1)%photos.length];
+ $('reveal').hidden=false;
+ renderClock();
+ $('reveal').scrollIntoView({behavior:'smooth',block:'center'});
+},1000);
+})();
+</script>
+</body>
+</html>
